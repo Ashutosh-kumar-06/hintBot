@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "HintBot",
+  "version": "1.0",
+  "description": "Get AI-generated Analysis for coding problems.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "48": "icon.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://leetcode.com/*",
+        "*://www.leetcode.com/*",
+        "*://codeforces.com/*",
+        "*://www.codeforces.com/*",
+        "*://codechef.com/*",
+        "*://www.codechef.com/*",
+        "*://hackerrank.com/*",
+        "*://www.hackerrank.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ]
+}
